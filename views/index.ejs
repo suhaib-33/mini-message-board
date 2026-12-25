@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+</head>
+<link rel="stylesheet" href="/styles.css">
+
+<body>
+
+<div class="container">
+    <h1><%= title %></h1>
+
+    <a href="/new">Add a new message</a>
+
+    <div class="messages">
+        <% messages.forEach((message) => { %>
+            <div class="message-card">
+                <h3><%= message.user %></h3>
+                <p class="message-text"><%= message.text %></p>
+                <p class="message-date"><%= message.added.toLocaleString() %></p>
+
+                <a href="/message/<%= messages.indexOf(message) %>">Open</a>
+            </div>
+        <% }); %>
+    </div>
+</div>
+
+</body>
+</html>
